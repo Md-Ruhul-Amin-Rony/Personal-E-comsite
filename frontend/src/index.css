@@ -1,10 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900;
+    @apply bg-white text-gray-900;
   }
 }
 
@@ -25,3 +27,377 @@
     @apply bg-white rounded-lg shadow-md p-6;
   }
 }
+
+@layer utilities {
+  /* Blob animation for hero background */
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  /* Float animation for particles */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 0.6;
+      transform: translateY(-100px);
+    }
+    90% {
+      opacity: 0.3;
+    }
+  }
+
+  .animate-float {
+    animation: float linear infinite;
+  }
+
+  /* Fade in animation */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1s ease-in-out;
+  }
+
+  /* Slide up animation */
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out;
+  }
+
+  /* Fade in up animation with delay support */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  /* Slide left animation */
+  @keyframes slide-left {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-left {
+    animation: slide-left 20s linear infinite;
+  }
+
+  /* Matrix falling effect */
+  @keyframes matrix-fall {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh);
+      opacity: 0;
+    }
+  }
+
+  .animate-matrix-fall {
+    animation: matrix-fall 3s linear infinite;
+  }
+
+  /* Vertical scan line */
+  @keyframes scan {
+    0%, 100% {
+      transform: translateY(-100%);
+    }
+    50% {
+      transform: translateY(100%);
+    }
+  }
+
+  .animate-scan {
+    animation: scan 2s linear infinite;
+  }
+
+  /* Horizontal scan line */
+  @keyframes scan-horizontal {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-scan-horizontal {
+    animation: scan-horizontal 1s linear;
+  }
+
+  /* Gradient shift animation */
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient-shift {
+    animation: gradient-shift 3s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  /* Neon flicker effect */
+  @keyframes neon-flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+      opacity: 1;
+      text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ec4899, 0 0 40px #ec4899;
+    }
+    20%, 24%, 55% {
+      opacity: 0.4;
+      text-shadow: none;
+    }
+  }
+
+  .animate-neon-flicker {
+    animation: neon-flicker 1.5s infinite alternate;
+  }
+
+  /* Glitch effect - ENHANCED */
+  @keyframes glitch {
+    0%, 100% {
+      transform: translate(0) skew(0deg);
+      filter: hue-rotate(0deg) contrast(1);
+    }
+    10% {
+      transform: translate(-3px, 3px) skew(2deg);
+      filter: hue-rotate(90deg) contrast(2);
+    }
+    20% {
+      transform: translate(3px, -3px) skew(-2deg);
+      filter: hue-rotate(180deg) contrast(1.5);
+    }
+    30% {
+      transform: translate(-3px, -3px) skew(3deg);
+      filter: hue-rotate(270deg) contrast(2);
+    }
+    40% {
+      transform: translate(3px, 3px) skew(-3deg);
+      filter: hue-rotate(360deg) contrast(1);
+    }
+    50% {
+      transform: translate(0) skew(0deg);
+      filter: hue-rotate(0deg) contrast(1) saturate(3);
+    }
+    60% {
+      transform: translate(-4px, 2px) skew(4deg);
+      filter: hue-rotate(180deg);
+    }
+    70% {
+      transform: translate(4px, -2px) skew(-4deg);
+      filter: hue-rotate(90deg);
+    }
+    80% {
+      transform: translate(-2px, 4px) skew(2deg);
+      filter: hue-rotate(270deg);
+    }
+    90% {
+      transform: translate(2px, -4px) skew(-2deg);
+      filter: hue-rotate(45deg);
+    }
+  }
+
+  .animate-glitch {
+    animation: glitch 0.3s linear infinite;
+  }
+
+  /* Holographic shimmer */
+  @keyframes holographic {
+    0% {
+      filter: hue-rotate(0deg) brightness(1);
+    }
+    50% {
+      filter: hue-rotate(180deg) brightness(1.3);
+    }
+    100% {
+      filter: hue-rotate(360deg) brightness(1);
+    }
+  }
+
+  .animate-holographic {
+    animation: holographic 3s linear infinite;
+  }
+
+  /* 3D Rotate */
+  @keyframes rotate-3d {
+    0% {
+      transform: perspective(1000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    25% {
+      transform: perspective(1000px) rotateX(15deg) rotateY(15deg) rotateZ(5deg);
+    }
+    50% {
+      transform: perspective(1000px) rotateX(0deg) rotateY(30deg) rotateZ(0deg);
+    }
+    75% {
+      transform: perspective(1000px) rotateX(-15deg) rotateY(15deg) rotateZ(-5deg);
+    }
+    100% {
+      transform: perspective(1000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+  }
+
+  .animate-rotate-3d {
+    animation: rotate-3d 10s ease-in-out infinite;
+  }
+
+  .animate-glitch {
+    animation: glitch 0.3s infinite;
+  }
+
+  /* Slow pulse animation */
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 0.2;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.4;
+      transform: scale(1.05);
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+
+  /* Scroll indicator animation */
+  @keyframes scroll-indicator {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+  }
+
+  .animate-scroll-indicator {
+    animation: scroll-indicator 2s ease-in-out infinite;
+  }
+
+  /* Animation delay utilities */
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2000ms;
+  }
+
+  /* Pulse glow effect */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.8);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8b5cf6, #ec4899);
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #7c3aed, #db2777);
+  }
+}
+
+
+/* Ultra Effects */
+.animate-shimmer { animation: shimmer 3s linear infinite; }
+@keyframes shimmer { 0%, 100% { opacity: 0.3; transform: translateX(-100%); } 50% { opacity: 1; transform: translateX(100%); } }
+.transition-duration-2000 { transition-duration: 2000ms; }

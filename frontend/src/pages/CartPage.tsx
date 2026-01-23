@@ -18,27 +18,45 @@ const CartPage = () => {
 
   if (!isAuthenticated) {
     return (
-      <div className="container mx-auto px-4 py-16 text-center">
-        <h2 className="text-2xl font-bold mb-4">Please login to view your cart</h2>
-        <Link to="/login" className="btn-primary">
-          Login
-        </Link>
+      <div className="min-h-screen bg-black pt-24 pb-16">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-4xl font-black text-white mb-4"
+            style={{
+              textShadow: '0 0 30px #06b6d4'
+            }}>
+            PLEASE LOGIN TO VIEW YOUR CART
+          </h2>
+          <Link to="/login" className="inline-block px-8 py-4 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-black rounded-lg hover:from-cyan-500 hover:to-purple-500 transition-all duration-300"
+            style={{
+              boxShadow: '0 0 30px rgba(6, 182, 212, 0.5)'
+            }}>
+            LOGIN
+          </Link>
+        </div>
       </div>
     );
   }
 
   if (loading && !cart) {
-    return <Loading />;
+    return (
+      <div className="min-h-screen bg-black pt-24">
+        <Loading />
+      </div>
+    );
   }
 
   if (!cart || cart.items.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-16 text-center">
+      <div className="min-h-screen bg-black pt-24 pb-16">
+        <div className="container mx-auto px-4 text-center">
         <svg
-          className="w-24 h-24 mx-auto mb-4 text-gray-400"
+          className="w-24 h-24 mx-auto mb-4 text-cyan-400"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
+          style={{
+            filter: 'drop-shadow(0 0 20px rgba(6, 182, 212, 0.6))'
+          }}
         >
           <path
             strokeLinecap="round"
@@ -47,10 +65,19 @@ const CartPage = () => {
             d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
           />
         </svg>
-        <h2 className="text-2xl font-bold mb-4">Your cart is empty</h2>
-        <Link to="/products" className="btn-primary">
-          Continue Shopping
+        <h2 className="text-4xl font-black text-white mb-4"
+          style={{
+            textShadow: '0 0 30px #06b6d4'
+          }}>
+          YOUR CART IS EMPTY
+        </h2>
+        <Link to="/products" className="inline-block px-8 py-4 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-black rounded-lg hover:from-cyan-500 hover:to-purple-500 transition-all duration-300"
+          style={{
+            boxShadow: '0 0 30px rgba(6, 182, 212, 0.5)'
+          }}>
+          CONTINUE SHOPPING
         </Link>
+        </div>
       </div>
     );
   }
@@ -67,8 +94,15 @@ const CartPage = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">Shopping Cart</h1>
+    <div className="min-h-screen bg-black pt-24 pb-16">
+      <div className="container mx-auto px-4">
+        <h1 className="text-5xl md:text-7xl font-black text-white mb-8 text-center"
+          style={{
+            textShadow: '0 0 30px #06b6d4, 0 0 60px #06b6d4',
+            WebkitTextStroke: '1px #06b6d4'
+          }}>
+          SHOPPING CART
+        </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Cart Items */}
@@ -206,6 +240,7 @@ const CartPage = () => {
             )}
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

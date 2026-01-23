@@ -136,6 +136,37 @@ public class ProductService : IProductService
         _context.Products.Add(product);
         await _context.SaveChangesAsync();
 
+        // Auto-create a default variant with the specified stock quantity
+        var defaultVariant = new ProductVariant
+        {
+            ProductId = product.Id,
+            Size = "One Size",
+            Color = "Default",
+            ColorHex = "#000000",
+            StockQuantity = createDto.InitialStock,
+            SKU = $"{slug}-default",
+            IsActive = true
+        };
+
+        _context.ProductVariants.Add(defaultVariant);
+
+        // Auto-create a default image using provided URL or placeholder
+        var imageUrl = !string.IsNullOrWhiteSpace(createDto.ImageUrl) 
+            ? createDto.ImageUrl 
+            : "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=800&fit=crop&q=80";
+            
+        var defaultImage = new ProductImage
+        {
+            ProductId = product.Id,
+            ImageUrl = imageUrl,
+            AltText = product.Name,
+            DisplayOrder = 1,
+            IsPrimary = true
+        };
+
+        _context.ProductImages.Add(defaultImage);
+        await _context.SaveChangesAsync();
+
         return (await GetProductByIdAsync(product.Id))!;
     }
 

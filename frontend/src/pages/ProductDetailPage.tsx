@@ -25,6 +25,17 @@ const ProductDetailPage = () => {
     }
   }, [slug, dispatch]);
 
+  // Auto-select size and color if there's only one variant
+  useEffect(() => {
+    if (product && product.variants.length > 0 && !selectedSize && !selectedColor) {
+      const activeVariants = product.variants.filter(v => v.isActive && v.stockQuantity > 0);
+      if (activeVariants.length === 1) {
+        setSelectedSize(activeVariants[0].size);
+        setSelectedColor(activeVariants[0].color);
+      }
+    }
+  }, [product, selectedSize, selectedColor]);
+
   useEffect(() => {
     if (product && selectedSize && selectedColor) {
       const variant = product.variants.find(

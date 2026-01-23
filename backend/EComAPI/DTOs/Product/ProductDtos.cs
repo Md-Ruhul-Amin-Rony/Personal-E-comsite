@@ -56,6 +56,8 @@ public class CreateProductDto
     public int CategoryId { get; set; }
     public bool IsFeatured { get; set; }
     public bool IsBestSeller { get; set; }
+    public string? ImageUrl { get; set; }
+    public int InitialStock { get; set; } = 100;
 }
 
 public class UpdateProductDto : CreateProductDto

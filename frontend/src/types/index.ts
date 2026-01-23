@@ -124,6 +124,17 @@ export interface Order {
   paymentStatus: string;
   shippingAddress: ShippingAddress;
   orderItems: OrderItem[];
+  // Legacy flat fields (for backwards compatibility)
+  items?: OrderItem[];
+  shippingName?: string;
+  shippingEmail?: string;
+  shippingPhone?: string;
+  shippingAddressLine1?: string;
+  shippingAddressLine2?: string;
+  shippingCity?: string;
+  shippingState?: string;
+  shippingZipCode?: string;
+  shippingCountry?: string;
   createdAt: string;
   paidAt?: string;
   shippedAt?: string;

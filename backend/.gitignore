@@ -118,10 +118,10 @@ StyleCopReport.xml
 .env.production
 appsettings.Development.json
 appsettings.Local.json
+appsettings.Production.json
 
-# Sensitive configuration
-**/appsettings.*.json
-!**/appsettings.json
+# Sensitive configuration - DO NOT COMMIT APPSETTINGS WITH SECRETS
+appsettings.json
 
 # User secrets
 secrets.json

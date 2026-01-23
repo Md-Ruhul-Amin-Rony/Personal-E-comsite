@@ -17,10 +17,12 @@
 Thumbs.db
 desktop.ini
 
-# Environment files
+# Environment files - NEVER COMMIT THESE
 .env
 .env.local
 .env.*.local
+frontend/.env
+backend/EComAPI/appsettings.json
 
 # Logs
 *.log
@@ -32,3 +34,11 @@ lerna-debug.log*
 # Temporary files
 *.tmp
 *.temp
+
+# Database files
+*.mdf
+*.ldf
+*.ndf
+*.db
+*.sqlite
+*.sqlite3

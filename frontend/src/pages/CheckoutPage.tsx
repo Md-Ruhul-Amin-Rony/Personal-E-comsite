@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAppSelector } from '@/store/hooks';
+import { useAppSelector, useAppDispatch } from '@/store/hooks';
+import { clearCart } from '@/store/slices/cartSlice';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import orderApi from '@/services/orderService';
@@ -10,6 +11,7 @@ const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || 
 
 const CheckoutForm = () => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const stripe = useStripe();
   const elements = useElements();
   const { cart } = useAppSelector((state) => state.cart);
@@ -45,6 +47,8 @@ const CheckoutForm = () => {
     setError('');
 
     try {
+      console.log('Creating order with payment method:', paymentMethod);
+      
       // Create order
       const order = await orderApi.createOrder({
         items: cart.items.map((item) => ({
@@ -56,13 +60,17 @@ const CheckoutForm = () => {
         paymentMethod,
       });
 
+      console.log('Order created:', order);
+
       if (paymentMethod === 'Stripe') {
         if (!stripe || !elements) {
           throw new Error('Stripe not loaded');
         }
 
+        console.log('Creating payment intent for order:', order.id);
         // Create payment intent
         const paymentIntent = await orderApi.createPaymentIntent(order.id);
+        console.log('Payment intent created:', paymentIntent);
 
         // Confirm payment
         const { error: stripeError } = await stripe.confirmCardPayment(
@@ -79,16 +87,28 @@ const CheckoutForm = () => {
         );
 
         if (stripeError) {
+          console.error('Stripe error:', stripeError);
           throw new Error(stripeError.message);
         }
+        
+        console.log('Payment confirmed successfully');
       } else {
         // Cash on Delivery
+        console.log('Processing cash on delivery for order:', order.id);
         await orderApi.processCashOnDelivery(order.id);
+        console.log('Cash on delivery processed');
       }
 
+      // Clear cart after successful order
+      console.log('Clearing cart...');
+      await dispatch(clearCart()).unwrap();
+      console.log('Cart cleared successfully');
+      
       // Redirect to success page
+      console.log('Navigating to order page:', order.id);
       navigate(`/orders/${order.id}`);
     } catch (err: any) {
+      console.error('Checkout error:', err);
       setError(err.message || 'An error occurred during checkout');
     } finally {
       setLoading(false);

@@ -123,6 +123,7 @@ builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<ICouponService, CouponService>();
 builder.Services.AddScoped<IImageService, ImageService>();
 builder.Services.AddScoped<ICartService, CartService>();
+builder.Services.AddScoped<IImageUploadService, CloudinaryImageUploadService>();
 
 // Stripe Configuration
 Stripe.StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
