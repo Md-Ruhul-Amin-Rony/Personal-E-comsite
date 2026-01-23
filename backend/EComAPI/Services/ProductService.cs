@@ -28,7 +28,7 @@ public class ProductService : IProductService
         // Apply filters
         if (!string.IsNullOrEmpty(filter.SearchTerm))
         {
-            query = query.Where(p => p.Name.Contains(filter.SearchTerm) || 
+            query = query.Where(p => p.Name.Contains(filter.SearchTerm) ||
                                    p.Description!.Contains(filter.SearchTerm) ||
                                    p.Brand!.Contains(filter.SearchTerm));
         }
@@ -116,7 +116,7 @@ public class ProductService : IProductService
     public async Task<ProductDto> CreateProductAsync(CreateProductDto createDto)
     {
         var slug = GenerateSlug(createDto.Name);
-        
+
         var product = new Product
         {
             Name = createDto.Name,
@@ -151,10 +151,10 @@ public class ProductService : IProductService
         _context.ProductVariants.Add(defaultVariant);
 
         // Auto-create a default image using provided URL or placeholder
-        var imageUrl = !string.IsNullOrWhiteSpace(createDto.ImageUrl) 
-            ? createDto.ImageUrl 
+        var imageUrl = !string.IsNullOrWhiteSpace(createDto.ImageUrl)
+            ? createDto.ImageUrl
             : "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=800&fit=crop&q=80";
-            
+
         var defaultImage = new ProductImage
         {
             ProductId = product.Id,

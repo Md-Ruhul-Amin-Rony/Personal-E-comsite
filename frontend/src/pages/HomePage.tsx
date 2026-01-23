@@ -26,7 +26,7 @@ const HomePage = () => {
 
     window.addEventListener('scroll', handleScroll);
     window.addEventListener('mousemove', handleMouseMove);
-    
+
     const timeInterval = setInterval(() => {
       setTime(prev => prev + 0.01);
     }, 16);
@@ -85,10 +85,10 @@ const HomePage = () => {
 
   return (
     <div className="overflow-hidden bg-white relative pt-20">
-      
+
       {/* Fashion Hero Section */}
       <section ref={heroRef} className="relative h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-100">
-        
+
         {/* Elegant Background Pattern */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0" style={{
@@ -132,9 +132,8 @@ const HomePage = () => {
                     <button
                       key={index}
                       onClick={() => setCurrentSlide(index)}
-                      className={`transition-all duration-500 ${
-                        currentSlide === index ? 'w-16 h-1' : 'w-8 h-1'
-                      }`}
+                      className={`transition-all duration-500 ${currentSlide === index ? 'w-16 h-1' : 'w-8 h-1'
+                        }`}
                       style={{
                         background: currentSlide === index ? currentHero.accent : '#E5E7EB',
                         opacity: currentSlide === index ? 1 : 0.4
@@ -149,7 +148,7 @@ const HomePage = () => {
                     {currentHero.subtitle}
                   </span>
                 </div>
-                
+
                 {/* Main Title */}
                 <h1 className="text-6xl md:text-8xl font-bold leading-none tracking-tight"
                   style={{
@@ -158,7 +157,7 @@ const HomePage = () => {
                   }}>
                   {currentHero.title}
                 </h1>
-                
+
                 {/* Description */}
                 <p className="text-xl md:text-2xl text-gray-600 font-light max-w-lg"
                   style={{
@@ -167,7 +166,7 @@ const HomePage = () => {
                   }}>
                   {currentHero.description}
                 </p>
-                
+
                 {/* CTAs */}
                 <div className="flex flex-wrap gap-4 pt-6">
                   <Link
@@ -207,17 +206,17 @@ const HomePage = () => {
               {/* Hero Image */}
               <div className="relative h-[600px] hidden md:block">
                 <div className="absolute inset-0 rounded-lg overflow-hidden shadow-2xl">
-                  <img 
+                  <img
                     src={
-                      currentSlide === 0 
+                      currentSlide === 0
                         ? 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&h=1000&fit=crop&q=80' // Women's fashion
-                        : currentSlide === 1 
-                        ? 'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&h=1000&fit=crop&q=80' // Men's fashion - stylish man
-                        : 'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=800&h=1000&fit=crop&q=80' // Urban street style - male model
+                        : currentSlide === 1
+                          ? 'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&h=1000&fit=crop&q=80' // Men's fashion - stylish man
+                          : 'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=800&h=1000&fit=crop&q=80' // Urban street style - male model
                     }
                     alt={currentHero.title}
                     className="w-full h-full object-cover transition-opacity duration-700"
-                    style={{ 
+                    style={{
                       objectPosition: 'center',
                       filter: 'brightness(0.95) contrast(1.05)'
                     }}
@@ -226,7 +225,7 @@ const HomePage = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
                 </div>
                 {/* Decorative accent */}
-                <div 
+                <div
                   className="absolute -bottom-6 -right-6 w-32 h-32 rounded-full"
                   style={{
                     background: currentHero.accent,
@@ -267,7 +266,7 @@ const HomePage = () => {
               Discover our handpicked selection of premium fashion pieces
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredProducts.map((product, index) => (
               <div
@@ -319,11 +318,11 @@ const HomePage = () => {
                   <div className="text-7xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
                     {category.emoji}
                   </div>
-                  
+
                   <h3 className="text-2xl font-medium text-charcoal-900 mb-4 text-center">
                     {category.name}
                   </h3>
-                  
+
                   <div className="px-6 py-2 border border-charcoal-900 text-charcoal-900 text-sm font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
                     SHOP NOW →
                   </div>

@@ -155,7 +155,7 @@ using (var scope = app.Services.CreateScope())
         var context = services.GetRequiredService<ApplicationDbContext>();
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-        
+
         await context.Database.MigrateAsync();
         await SeedData.Initialize(services, userManager, roleManager);
     }

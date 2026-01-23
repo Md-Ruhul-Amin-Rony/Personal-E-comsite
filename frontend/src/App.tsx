@@ -22,115 +22,115 @@ import AdminCategories from './pages/admin/AdminCategories';
 import AdminUsers from './pages/admin/AdminUsers';
 
 function App() {
-  return (
-    <Provider store={store}>
-      <BrowserRouter>
-        <div className="flex flex-col min-h-screen">
-          <Header />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/products" element={<ProductListPage />} />
-              <Route path="/products/:slug" element={<ProductDetailPage />} />
-              <Route path="/cart" element={<CartPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
-              <Route
-                path="/account"
-                element={
-                  <PrivateRoute>
-                    <AccountPage />
-                  </PrivateRoute>
-                }
-              />
-              <Route
-                path="/checkout"
-                element={
-                  <PrivateRoute>
-                    <CheckoutPage />
-                  </PrivateRoute>
-                }
-              />
-              <Route
-                path="/orders"
-                element={
-                  <PrivateRoute>
-                    <OrdersPage />
-                  </PrivateRoute>
-                }
-              />
-              <Route
-                path="/orders/:id"
-                element={
-                  <PrivateRoute>
-                    <OrderDetailPage />
-                  </PrivateRoute>
-                }
-              />
-              {/* Admin Routes */}
-              <Route
-                path="/admin"
-                element={
-                  <PrivateRoute requireAdmin={true}>
-                    <AdminDashboard />
-                  </PrivateRoute>
-                }
-              />
-              <Route
-                path="/admin/products"
-                element={
-                  <PrivateRoute requireAdmin={true}>
-                    <AdminProducts />
-                  </PrivateRoute>
-                }
-              />
-              <Route
-                path="/admin/products/new"
-                element={
-                  <PrivateRoute requireAdmin={true}>
-                    <AdminProductForm />
-                  </PrivateRoute>
-                }
-              />
-              <Route
-                path="/admin/products/edit/:id"
-                element={
-                  <PrivateRoute requireAdmin={true}>
-                    <AdminProductForm />
-                  </PrivateRoute>
-                }
-              />
-              <Route
-                path="/admin/orders"
-                element={
-                  <PrivateRoute requireAdmin={true}>
-                    <AdminOrders />
-                  </PrivateRoute>
-                }
-              />
-              <Route
-                path="/admin/categories"
-                element={
-                  <PrivateRoute requireAdmin={true}>
-                    <AdminCategories />
-                  </PrivateRoute>
-                }
-              />
-              <Route
-                path="/admin/users"
-                element={
-                  <PrivateRoute requireAdmin={true}>
-                    <AdminUsers />
-                  </PrivateRoute>
-                }
-              />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </BrowserRouter>
-    </Provider>
-  );
+    return (
+        <Provider store={store}>
+            <BrowserRouter>
+                <div className="flex flex-col min-h-screen">
+                    <Header />
+                    <main className="flex-1">
+                        <Routes>
+                            <Route path="/" element={<HomePage />} />
+                            <Route path="/products" element={<ProductListPage />} />
+                            <Route path="/products/:slug" element={<ProductDetailPage />} />
+                            <Route path="/cart" element={<CartPage />} />
+                            <Route path="/login" element={<LoginPage />} />
+                            <Route path="/register" element={<RegisterPage />} />
+                            <Route
+                                path="/account"
+                                element={
+                                    <PrivateRoute>
+                                        <AccountPage />
+                                    </PrivateRoute>
+                                }
+                            />
+                            <Route
+                                path="/checkout"
+                                element={
+                                    <PrivateRoute>
+                                        <CheckoutPage />
+                                    </PrivateRoute>
+                                }
+                            />
+                            <Route
+                                path="/orders"
+                                element={
+                                    <PrivateRoute>
+                                        <OrdersPage />
+                                    </PrivateRoute>
+                                }
+                            />
+                            <Route
+                                path="/orders/:id"
+                                element={
+                                    <PrivateRoute>
+                                        <OrderDetailPage />
+                                    </PrivateRoute>
+                                }
+                            />
+                            {/* Admin Routes */}
+                            <Route
+                                path="/admin"
+                                element={
+                                    <PrivateRoute requireAdmin={true}>
+                                        <AdminDashboard />
+                                    </PrivateRoute>
+                                }
+                            />
+                            <Route
+                                path="/admin/products"
+                                element={
+                                    <PrivateRoute requireAdmin={true}>
+                                        <AdminProducts />
+                                    </PrivateRoute>
+                                }
+                            />
+                            <Route
+                                path="/admin/products/new"
+                                element={
+                                    <PrivateRoute requireAdmin={true}>
+                                        <AdminProductForm />
+                                    </PrivateRoute>
+                                }
+                            />
+                            <Route
+                                path="/admin/products/edit/:id"
+                                element={
+                                    <PrivateRoute requireAdmin={true}>
+                                        <AdminProductForm />
+                                    </PrivateRoute>
+                                }
+                            />
+                            <Route
+                                path="/admin/orders"
+                                element={
+                                    <PrivateRoute requireAdmin={true}>
+                                        <AdminOrders />
+                                    </PrivateRoute>
+                                }
+                            />
+                            <Route
+                                path="/admin/categories"
+                                element={
+                                    <PrivateRoute requireAdmin={true}>
+                                        <AdminCategories />
+                                    </PrivateRoute>
+                                }
+                            />
+                            <Route
+                                path="/admin/users"
+                                element={
+                                    <PrivateRoute requireAdmin={true}>
+                                        <AdminUsers />
+                                    </PrivateRoute>
+                                }
+                            />
+                        </Routes>
+                    </main>
+                    <Footer />
+                </div>
+            </BrowserRouter>
+        </Provider>
+    );
 }
 
 export default App;
