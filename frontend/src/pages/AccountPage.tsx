@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { } from 'react';
 import { useAppSelector, useAppDispatch } from '@/store/hooks';
 import { Link } from 'react-router-dom';
 import { logout } from '@/store/slices/authSlice';

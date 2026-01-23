@@ -32,8 +32,8 @@ public class UsersController : ControllerBase
             {
                 Id = user.Id,
                 Email = user.Email!,
-                FirstName = user.FirstName,
-                LastName = user.LastName,
+                FirstName = user.FirstName ?? string.Empty,
+                LastName = user.LastName ?? string.Empty,
                 Roles = roles.ToList()
             });
         }

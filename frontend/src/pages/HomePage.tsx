@@ -8,11 +8,11 @@ import Loading from '@/components/Loading';
 const HomePage = () => {
   const dispatch = useAppDispatch();
   const { featuredProducts, bestSellers, loading } = useAppSelector((state) => state.products);
-  const [scrollY, setScrollY] = useState(0);
+  const [, setScrollY] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [, setMousePosition] = useState({ x: 0, y: 0 });
   const [time, setTime] = useState(0);
-  const [glitchActive, setGlitchActive] = useState(false);
+  const [, setGlitchActive] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -268,7 +268,7 @@ const HomePage = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredProducts.map((product, index) => (
+            {featuredProducts.map((product) => (
               <div
                 key={product.id}
                 className="group relative"
@@ -308,7 +308,7 @@ const HomePage = () => {
               { name: "Women's Shoes", emoji: '👠', link: '/products?gender=Women&categoryId=3', bg: 'from-rose-50 to-pink-100' },
               { name: "Men's Clothing", emoji: '👔', link: '/products?gender=Men&categoryId=4', bg: 'from-blue-50 to-indigo-100' },
               { name: "Women's Clothing", emoji: '👗', link: '/products?gender=Women&categoryId=4', bg: 'from-purple-50 to-violet-100' },
-            ].map((category, index) => (
+            ].map((category) => (
               <Link
                 key={category.name}
                 to={category.link}
