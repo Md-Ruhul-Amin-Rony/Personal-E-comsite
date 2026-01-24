@@ -10,11 +10,19 @@ public class OrderService : IOrderService
 {
     private readonly ApplicationDbContext _context;
     private readonly ICouponService _couponService;
+    private readonly IEmailService _emailService;
+    private readonly ILogger<OrderService> _logger;
 
-    public OrderService(ApplicationDbContext context, ICouponService couponService)
+    public OrderService(
+        ApplicationDbContext context, 
+        ICouponService couponService,
+        IEmailService emailService,
+        ILogger<OrderService> logger)
     {
         _context = context;
         _couponService = couponService;
+        _emailService = emailService;
+        _logger = logger;
     }
 
     public async Task<OrderDto> CreateOrderAsync(string userId, CreateOrderDto createDto)
@@ -115,7 +123,31 @@ public class OrderService : IOrderService
 
         await _context.SaveChangesAsync();
 
-        return (await GetOrderByIdAsync(order.Id, userId))!;
+        // Get the complete order with all details
+        var orderDto = (await GetOrderByIdAsync(order.Id, userId))!;
+
+        // Send order confirmation email
+        try
+        {
+            var user = await _context.Users.FindAsync(userId);
+            if (user != null && !string.IsNullOrEmpty(user.Email))
+            {
+                await _emailService.SendOrderConfirmationEmailAsync(
+                    user.Email,
+                    createDto.ShippingAddress.FullName,
+                    orderDto.Id,
+                    orderDto.TotalAmount,
+                    orderDto.OrderItems
+                );
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to send order confirmation email for order {OrderId}", order.Id);
+            // Don't fail the order creation if email fails
+        }
+
+        return orderDto;
     }
 
     public async Task<OrderDto?> GetOrderByIdAsync(int orderId, string userId)

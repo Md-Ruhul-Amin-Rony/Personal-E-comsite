@@ -90,33 +90,40 @@ const OrderDetailPage = () => {
     }
 
     return (
-        <div className="container mx-auto px-4 py-8 mt-4">
-            {/* Success Message */}
-            <div className="bg-green-50 border border-green-200 text-green-800 px-6 py-4 rounded-lg mb-8 shadow-sm">
-                <div className="flex items-center">
-                    <svg
-                        className="w-6 h-6 mr-3 flex-shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                    </svg>
-                    <div>
-                        <h2 className="text-lg font-semibold">Order Placed Successfully!</h2>
-                        <p className="text-sm mt-1">Thank you for your purchase. Your order has been confirmed.</p>
+        <div className="min-h-screen bg-gray-50 pt-24 pb-16">
+            <div className="container mx-auto px-4 py-8">
+                {/* Success Message */}
+                <div className="bg-green-50 border-l-4 border-green-500 text-green-800 px-6 py-5 rounded-lg mb-8 shadow-md">
+                    <div className="flex items-start">
+                        <svg
+                            className="w-8 h-8 mr-4 flex-shrink-0 mt-1"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                            />
+                        </svg>
+                        <div className="flex-1">
+                            <h2 className="text-xl font-bold mb-2">Order Placed Successfully!</h2>
+                            <p className="text-sm mb-1">Thank you for your purchase. Your order has been confirmed.</p>
+                            <p className="text-sm font-medium flex items-center mt-2">
+                                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                A confirmation email has been sent to your email address.
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            {/* Header */}
-            <div className="flex justify-between items-start mb-6">
-                <div>
+                {/* Header */}
+                <div className="flex justify-between items-start mb-6">
+                    <div>
                     <button
                         onClick={() => navigate('/orders')}
                         className="text-gold hover:underline mb-2 text-sm"
@@ -260,6 +267,7 @@ const OrderDetailPage = () => {
                         Continue Shopping
                     </button>
                 </div>
+            </div>
             </div>
         </div>
     );
