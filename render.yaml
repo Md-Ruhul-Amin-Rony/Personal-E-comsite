@@ -1,0 +1,8 @@
+build:
+  - cd backend/EComAPI
+  - dotnet restore
+  - dotnet publish -c Release -o out
+
+run:
+  - cd backend/EComAPI/out
+  - dotnet EComAPI.dll

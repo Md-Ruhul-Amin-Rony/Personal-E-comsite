@@ -413,6 +413,9 @@ Full API documentation available at `/swagger` when running the backend.
 
 ## 📦 Deployment
 
+### 🆓 **FREE Deployment Guide**
+👉 **[Complete Free Deployment Guide](./DEPLOYMENT_FREE.md)** - Deploy for $0/month using Vercel + Render + Neon PostgreSQL
+
 ### Environment Configuration
 
 #### Backend (appsettings.json)
