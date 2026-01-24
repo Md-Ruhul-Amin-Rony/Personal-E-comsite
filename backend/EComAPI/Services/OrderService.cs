@@ -14,7 +14,7 @@ public class OrderService : IOrderService
     private readonly ILogger<OrderService> _logger;
 
     public OrderService(
-        ApplicationDbContext context, 
+        ApplicationDbContext context,
         ICouponService couponService,
         IEmailService emailService,
         ILogger<OrderService> logger)
