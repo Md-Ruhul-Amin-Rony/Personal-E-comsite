@@ -255,14 +255,6 @@ const AdminProductForm = () => {
         }
     };
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-        const { name, value, type } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : value
-        }));
-    };
-
     return (
         <div className="min-h-screen bg-gray-50 pt-24">
             <div className="container mx-auto px-4 py-8 max-w-4xl">
