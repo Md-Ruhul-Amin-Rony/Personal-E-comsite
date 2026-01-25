@@ -170,10 +170,15 @@ npm run dev
 
 The frontend will be available at `http://localhost:5173` or `http://localhost:5174`
 
-### 4. Default Admin Login
+### 4. Deployed Version of this application 
+# Deployment Summary
+# Frontend: https://personal-e-comsite.vercel.app
+# Backend: https://ecommerce-api-953o.onrender.com
+# API Docs: https://ecommerce-api-953o.onrender.com/swagger
+# Database: Neon PostgreSQL
+# Total Cost: $0/month 🎉
 
-- Email: `admin@ecommerce.com`
-- Password: `Admin@123!`
+
 
 **⚠️ Change this immediately in production!**
 npm install
