@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 interface ShippingAddress {
     fullName: string;
     email: string;
@@ -56,7 +58,7 @@ const AdminOrders = () => {
     const fetchOrders = async () => {
         try {
             const token = localStorage.getItem('token');
-            const response = await axios.get('http://localhost:5000/api/orders/all', {
+            const response = await axios.get(`${API_URL}/orders/all`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setOrders(response.data || []);

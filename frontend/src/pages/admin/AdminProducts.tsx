@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 interface Product {
     id: number;
     name: string;
@@ -28,7 +30,7 @@ const AdminProducts = () => {
     const fetchProducts = async () => {
         try {
             const token = localStorage.getItem('token');
-            const response = await axios.get('http://localhost:5000/api/products', {
+            const response = await axios.get(`${API_URL}/products`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setProducts(response.data.items || []);
@@ -44,7 +46,7 @@ const AdminProducts = () => {
 
         try {
             const token = localStorage.getItem('token');
-            await axios.delete(`http://localhost:5000/api/products/${id}`, {
+            await axios.delete(`${API_URL}/products/${id}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setProducts(products.filter(p => p.id !== id));

@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 interface User {
     id: string;
     email: string;
@@ -20,7 +22,7 @@ const AdminUsers = () => {
     const fetchUsers = async () => {
         try {
             const token = localStorage.getItem('token');
-            const response = await axios.get('http://localhost:5000/api/users', {
+            const response = await axios.get(`${API_URL}/users`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setUsers(response.data);
