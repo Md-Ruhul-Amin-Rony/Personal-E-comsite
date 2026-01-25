@@ -52,7 +52,8 @@ public class EmailService : IEmailService
             {
                 EnableSsl = enableSsl,
                 UseDefaultCredentials = false,
-                Credentials = new NetworkCredential(username ?? senderEmail, password)
+                Credentials = new NetworkCredential(username ?? senderEmail, password),
+                Timeout = 5000 // 5 second timeout to avoid blocking order creation
             };
 
             var mailMessage = new MailMessage
