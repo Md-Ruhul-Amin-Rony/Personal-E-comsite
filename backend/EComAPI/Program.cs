@@ -47,8 +47,12 @@ builder.Services.AddSwaggerGen(c =>
 var usePostgres = builder.Configuration.GetValue<bool>("UsePostgreSQL");
 if (usePostgres)
 {
+    // Try DATABASE_URL first (Render standard), then fall back to ConnectionStrings:PostgreSQL
+    var connectionString = builder.Configuration["DATABASE_URL"] 
+                          ?? builder.Configuration.GetConnectionString("PostgreSQL");
+    
     builder.Services.AddDbContext<ApplicationDbContext>(options =>
-        options.UseNpgsql(builder.Configuration.GetConnectionString("PostgreSQL")));
+        options.UseNpgsql(connectionString));
 }
 else
 {
