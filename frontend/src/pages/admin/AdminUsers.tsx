@@ -38,7 +38,7 @@ const AdminUsers = () => {
 
         try {
             const token = localStorage.getItem('token');
-            await axios.post(`http://localhost:5000/api/users/${userId}/assign-role`,
+            await axios.post(`${API_URL}/users/${userId}/assign-role`,
                 { role: 'Admin' },
                 { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -54,7 +54,7 @@ const AdminUsers = () => {
 
         try {
             const token = localStorage.getItem('token');
-            await axios.delete(`http://localhost:5000/api/users/${userId}/remove-role`, {
+            await axios.delete(`${API_URL}/users/${userId}/remove-role`, {
                 data: { role: 'Admin' },
                 headers: { Authorization: `Bearer ${token}` }
             });

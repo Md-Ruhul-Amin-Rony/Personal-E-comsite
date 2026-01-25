@@ -72,7 +72,7 @@ const AdminOrders = () => {
     const updateOrderStatus = async (orderId: number, newStatus: string) => {
         try {
             const token = localStorage.getItem('token');
-            await axios.put(`http://localhost:5000/api/orders/${orderId}/status`,
+            await axios.put(`${API_URL}/orders/${orderId}/status`,
                 { orderStatus: newStatus },
                 { headers: { Authorization: `Bearer ${token}` } }
             );
