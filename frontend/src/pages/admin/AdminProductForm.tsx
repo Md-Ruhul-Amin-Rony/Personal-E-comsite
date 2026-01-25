@@ -10,6 +10,16 @@ interface Category {
     name: string;
 }
 
+interface Variant {
+    id?: number;
+    size: string;
+    color: string;
+    colorHex: string;
+    stockQuantity: number;
+    sku: string;
+    priceAdjustment: number;
+}
+
 const AdminProductForm = () => {
     const navigate = useNavigate();
     const { id } = useParams();
@@ -26,6 +36,10 @@ const AdminProductForm = () => {
         isFeatured: false,
         stock: ''
     });
+
+    const [variants, setVariants] = useState<Variant[]>([
+        { size: 'M', color: 'Black', colorHex: '#000000', stockQuantity: 0, sku: '', priceAdjustment: 0 }
+    ]);
 
     const [categories, setCategories] = useState<Category[]>([]);
     const [loading, setLoading] = useState(false);
@@ -59,16 +73,63 @@ const AdminProductForm = () => {
                 name: product.name,
                 description: product.description,
                 price: product.basePrice?.toString() || product.discountedPrice?.toString() || '0',
-                categoryId: product.categoryId.toString(),
+                categoryId: product.categoryId?.toString() || '',
                 gender: product.gender || 'Unisex',
                 imageUrl: product.images?.[0]?.imageUrl || '',
-                imagePublicId: '',
-                isFeatured: product.isFeatured,
+                imagePublicId: product.images?.[0]?.publicId || '',
+                isFeatured: product.isFeatured || false,
                 stock: totalStock.toString()
             });
+
+            // Load existing variants
+            if (product.variants && product.variants.length > 0) {
+                setVariants(product.variants.map((v: any) => ({
+                    id: v.id,
+                    size: v.size,
+                    color: v.color,
+                    colorHex: v.colorHex || '#000000',
+                    stockQuantity: v.stockQuantity,
+                    sku: v.sku || '',
+                    priceAdjustment: v.priceAdjustment || 0
+                })));
+            }
         } catch (error) {
             console.error('Error fetching product:', error);
         }
+    };
+
+    const addVariant = () => {
+        setVariants([...variants, {
+            size: 'M',
+            color: 'Black',
+            colorHex: '#000000',
+            stockQuantity: 0,
+            sku: '',
+            priceAdjustment: 0
+        }]);
+    };
+
+    const removeVariant = (index: number) => {
+        if (variants.length > 1) {
+            setVariants(variants.filter((_, i) => i !== index));
+        } else {
+            alert('At least one variant is required');
+        }
+    };
+
+    const updateVariant = (index: number, field: keyof Variant, value: any) => {
+        const newVariants = [...variants];
+        newVariants[index] = { ...newVariants[index], [field]: value };
+        setVariants(newVariants);
+    };
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+        const { name, value, type } = e.target;
+        const checked = (e.target as HTMLInputElement).checked;
+        setFormData(prev => ({
+            ...prev,
+            [name]: type === 'checkbox' ? checked : value
+        }));
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -84,6 +145,20 @@ const AdminProductForm = () => {
         if (!formData.name || !formData.price || !formData.categoryId) {
             alert('Please fill in all required fields: Name, Price, and Category');
             return;
+        }
+
+        // Validate variants
+        if (variants.length === 0) {
+            alert('Please add at least one variant (size and color)');
+            return;
+        }
+
+        for (let i = 0; i < variants.length; i++) {
+            const variant = variants[i];
+            if (!variant.size || !variant.color || variant.stockQuantity < 0) {
+                alert(`Variant ${i + 1}: Please fill in size, color, and valid stock quantity`);
+                return;
+            }
         }
 
         setLoading(true);
@@ -104,7 +179,17 @@ const AdminProductForm = () => {
                 isFeatured: formData.isFeatured,
                 isBestSeller: false,
                 imageUrl: imageUrl || null,
-                initialStock: parseInt(formData.stock) || 0
+                initialStock: variants.reduce((sum, v) => sum + v.stockQuantity, 0),
+                variants: variants.map(v => ({
+                    id: v.id || 0,
+                    size: v.size,
+                    color: v.color,
+                    colorHex: v.colorHex,
+                    stockQuantity: v.stockQuantity,
+                    sku: v.sku || `${formData.name.substring(0, 3).toUpperCase()}-${v.size}-${v.color}`.replace(/\s/g, ''),
+                    priceAdjustment: v.priceAdjustment || 0,
+                    isActive: true
+                }))
             };
 
             console.log('Sending product data:', productData);
@@ -248,7 +333,7 @@ const AdminProductForm = () => {
                         />
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">Category*</label>
                             <select
@@ -279,23 +364,114 @@ const AdminProductForm = () => {
                                 <option value="Unisex">Unisex</option>
                             </select>
                         </div>
+                    </div>
 
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                                Stock Quantity*
+                    {/* Variants Section */}
+                    <div className="mb-6">
+                        <div className="flex justify-between items-center mb-4">
+                            <label className="block text-sm font-medium text-gray-700">
+                                Product Variants (Size & Color)*
                             </label>
-                            <input
-                                type="number"
-                                name="stock"
-                                required
-                                value={formData.stock}
-                                onChange={handleChange}
-                                placeholder="Enter stock quantity"
-                                min="0"
-                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent"
-                                title="Enter the stock quantity for this product"
-                            />
+                            <button
+                                type="button"
+                                onClick={addVariant}
+                                className="px-4 py-2 bg-gold-500 text-white rounded-lg hover:bg-gold-600 transition-colors text-sm"
+                            >
+                                + Add Variant
+                            </button>
                         </div>
+
+                        <div className="space-y-4">
+                            {variants.map((variant, index) => (
+                                <div key={index} className="p-4 border border-gray-300 rounded-lg bg-gray-50">
+                                    <div className="flex justify-between items-center mb-3">
+                                        <h4 className="font-medium text-gray-700">Variant {index + 1}</h4>
+                                        {variants.length > 1 && (
+                                            <button
+                                                type="button"
+                                                onClick={() => removeVariant(index)}
+                                                className="text-red-600 hover:text-red-800 text-sm"
+                                            >
+                                                Remove
+                                            </button>
+                                        )}
+                                    </div>
+                                    
+                                    <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 mb-1">Size*</label>
+                                            <select
+                                                value={variant.size}
+                                                onChange={(e) => updateVariant(index, 'size', e.target.value)}
+                                                className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-gold-500"
+                                            >
+                                                <option value="XS">XS</option>
+                                                <option value="S">S</option>
+                                                <option value="M">M</option>
+                                                <option value="L">L</option>
+                                                <option value="XL">XL</option>
+                                                <option value="XXL">XXL</option>
+                                                <option value="6">6</option>
+                                                <option value="7">7</option>
+                                                <option value="8">8</option>
+                                                <option value="9">9</option>
+                                                <option value="10">10</option>
+                                                <option value="11">11</option>
+                                                <option value="12">12</option>
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 mb-1">Color*</label>
+                                            <input
+                                                type="text"
+                                                value={variant.color}
+                                                onChange={(e) => updateVariant(index, 'color', e.target.value)}
+                                                placeholder="Black"
+                                                className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-gold-500"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 mb-1">Color Hex</label>
+                                            <input
+                                                type="color"
+                                                value={variant.colorHex}
+                                                onChange={(e) => updateVariant(index, 'colorHex', e.target.value)}
+                                                className="w-full h-10 border border-gray-300 rounded-md cursor-pointer"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 mb-1">Stock*</label>
+                                            <input
+                                                type="number"
+                                                value={variant.stockQuantity}
+                                                onChange={(e) => updateVariant(index, 'stockQuantity', parseInt(e.target.value) || 0)}
+                                                min="0"
+                                                placeholder="0"
+                                                className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-gold-500"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 mb-1">Price +/-</label>
+                                            <input
+                                                type="number"
+                                                value={variant.priceAdjustment}
+                                                onChange={(e) => updateVariant(index, 'priceAdjustment', parseFloat(e.target.value) || 0)}
+                                                step="0.01"
+                                                placeholder="0.00"
+                                                className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-gold-500"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <p className="mt-2 text-sm text-gray-500">
+                            Add different size and color combinations. Total stock: {variants.reduce((sum, v) => sum + v.stockQuantity, 0)}
+                        </p>
                     </div>
 
                     <div className="mb-8">
