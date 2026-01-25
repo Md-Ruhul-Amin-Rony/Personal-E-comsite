@@ -3,6 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import ImageUpload from '@/components/ImageUpload';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 interface Category {
     id: number;
     name: string;
@@ -37,7 +39,7 @@ const AdminProductForm = () => {
 
     const fetchCategories = async () => {
         try {
-            const response = await axios.get('http://localhost:5000/api/categories');
+            const response = await axios.get(`${API_URL}/categories`);
             setCategories(response.data);
         } catch (error) {
             console.error('Error fetching categories:', error);
@@ -46,7 +48,7 @@ const AdminProductForm = () => {
 
     const fetchProduct = async () => {
         try {
-            const response = await axios.get(`http://localhost:5000/api/products/${id}`);
+            const response = await axios.get(`${API_URL}/products/${id}`);
             const product = response.data;
 
             // Get total stock from all variants
@@ -110,7 +112,7 @@ const AdminProductForm = () => {
 
             let response;
             if (isEdit) {
-                response = await axios.put(`http://localhost:5000/api/products/${id}`, {
+                response = await axios.put(`${API_URL}/products/${id}`, {
                     ...productData,
                     id: parseInt(id!),
                     isActive: true
@@ -121,7 +123,7 @@ const AdminProductForm = () => {
                     }
                 });
             } else {
-                response = await axios.post('http://localhost:5000/api/products', productData, {
+                response = await axios.post(`${API_URL}/products`, productData, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                         'Content-Type': 'application/json'

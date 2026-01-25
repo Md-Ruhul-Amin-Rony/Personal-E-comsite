@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 interface Category {
     id: number;
     name: string;
@@ -27,7 +29,7 @@ const AdminCategories = () => {
 
     const fetchCategories = async () => {
         try {
-            const response = await axios.get('http://localhost:5000/api/categories');
+            const response = await axios.get(`${API_URL}/categories`);
             setCategories(response.data || []);
         } catch (error) {
             console.error('Error fetching categories:', error);
@@ -42,12 +44,12 @@ const AdminCategories = () => {
 
         try {
             if (editingId) {
-                await axios.put(`http://localhost:5000/api/categories/${editingId}`,
+                await axios.put(`${API_URL}/categories/${editingId}`,
                     { ...formData, id: editingId },
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
             } else {
-                await axios.post('http://localhost:5000/api/categories', formData, {
+                await axios.post(`${API_URL}/categories`, formData, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
             }
@@ -76,7 +78,7 @@ const AdminCategories = () => {
 
         try {
             const token = localStorage.getItem('token');
-            await axios.delete(`http://localhost:5000/api/categories/${id}`, {
+            await axios.delete(`${API_URL}/categories/${id}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             fetchCategories();
